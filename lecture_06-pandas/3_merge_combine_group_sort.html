@@ -1,0 +1,1295 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Merging, combining, grouping and sorting &#8212; Introduction to Programming for Geosciences</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=1ae7504c"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'lecture_06-pandas/3_merge_combine_group_sort';</script>
+    <script data-domain="https://github.com/xsimpa/" defer="defer" src="https://plausible.oggm.org/js/script.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Summary statistics" href="4_summary_statistics.html" />
+    <link rel="prev" title="Filtering, selecting and assigning" href="2_filter_select_assign.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="Dec 31, 2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../welcome.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Introduction to Programming for Geosciences</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai.html">Learning with artificial intelligence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">External resources</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture 01 - Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../lecture_01-welcome/01-Why-Program.html">Why program?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_01-welcome/02-Install-python.html">Installing Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_01-welcome/03-Install-jupyter.html">Installing Jupyter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_01-welcome/04-Intro-notebooks.html">Introduction to Jupyter Notebooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_01-welcome/05-Environments.html">Managing envrionments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture 02 - Basic Syntax</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../lecture_02-basics1/01_Printing_and_formatting_statements.html">Printing and formatting statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_02-basics1/02_Variables.html">Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_02-basics1/03_If_statement.html">If statement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_02-basics1/04_While_loops.html">While loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_02-basics1/05_Lists.html">Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_02-basics1/06_For_loops.html">For loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_02-basics1/07_List_comprehensions.html">List comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_02-basics1/08_Nested_lists.html">Nested lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_02-basics1/Assignment_01.html">Assignment 01</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture 03 - Basic Syntax (cont')</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../lecture_03-basics2/01_Handling_errors.html">Handling errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_03-basics2/02_Functions.html">Creating custom functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_03-basics2/03_Lambdas.html">Lambdas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_03-basics2/04_Tuples.html">Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_03-basics2/05_Dictionaries.html">Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_03-basics2/06_Flow_control_statements.html">Flow control statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_03-basics2/Assignment_02.html">Assignment 02</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture 04 - Numerical Python (NumPy)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../lecture_04-numpy/01-numpy.html">Introduction to scientific python: numpy and matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_04-numpy/02-computations_numpy.html">Computations with numpy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_04-numpy/Assignment_03.html">Assignment 03</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture 05 - Visualizing with Matplotlib</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../lecture_05-matplotlib/01-matplotlib.html">Plotting data with matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lecture_05-matplotlib/02-multidim-numpy.html">Multi-dimensional data with numpy and matplotlib</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture 06 - Pandas</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_basics.html">Introduction</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="2_filter_select_assign.html">Filtering, selecting and assigning</a></li>
+
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Merging, combining, grouping and sorting</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="4_summary_statistics.html">Summary statistics</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="5_time_stamps.html">Creating date-time stamps</a></li>
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/xsimpa/intro_to_geo_data_analysis/master?urlpath=lab/tree/book/lecture_06-pandas/3_merge_combine_group_sort.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="../_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/xsimpa/intro_to_geo_data_analysis" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/xsimpa/intro_to_geo_data_analysis/edit/master/book/lecture_06-pandas/3_merge_combine_group_sort.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/xsimpa/intro_to_geo_data_analysis/issues/new?title=Issue%20on%20page%20%2Flecture_06-pandas/3_merge_combine_group_sort.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/lecture_06-pandas/3_merge_combine_group_sort.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Merging, combining, grouping and sorting</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Merging, combining, grouping and sorting</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#merging">Merging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#combining">Combining</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping">Grouping</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting">Sorting</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="merging-combining-grouping-and-sorting">
+<span id="merging-combining-grouping-sorting"></span><h1>Merging, combining, grouping and sorting<a class="headerlink" href="#merging-combining-grouping-and-sorting" title="Link to this heading">#</a></h1>
+<section id="merging">
+<span id="id1"></span><h2>Merging<a class="headerlink" href="#merging" title="Link to this heading">#</a></h2>
+<p id="index-0">Let’s look at New Zealand earthquake data:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="n">nz_eqs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;nz_largest_eq_since_1970.csv&quot;</span><span class="p">)</span>
+<span class="n">nz_eqs</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Year</th>
+      <th>Month</th>
+      <th>Day</th>
+      <th>Time</th>
+      <th>Lat</th>
+      <th>Lon</th>
+      <th>Depth</th>
+      <th>Mag</th>
+      <th>Region</th>
+      <th>Timestamp</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>22</td>
+      <td>09:13:13</td>
+      <td>-44.2958</td>
+      <td>168.2416</td>
+      <td>10.0</td>
+      <td>3.9</td>
+      <td>83 km NNW of Arthurs Point, New Zealand</td>
+      <td>1797930793</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>16</td>
+      <td>13:24:26</td>
+      <td>-37.2828</td>
+      <td>176.7545</td>
+      <td>230.9</td>
+      <td>4.4</td>
+      <td>60 km NNE of Maketu, New Zealand</td>
+      <td>1797427466</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>11</td>
+      <td>19:14:57</td>
+      <td>-37.1473</td>
+      <td>176.7889</td>
+      <td>229.0</td>
+      <td>4.4</td>
+      <td>74 km NNE of Maketu, New Zealand</td>
+      <td>1797016497</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>2</td>
+      <td>17:59:40</td>
+      <td>-37.4897</td>
+      <td>177.6151</td>
+      <td>96.9</td>
+      <td>4.5</td>
+      <td>61 km WNW of Hicks Bay, New Zealand</td>
+      <td>1796234380</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Let’s create a second DataFrame that has latitude, longitude and depth (km) columns. And add an extra column with square root of depth:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nz_eqs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;nz_largest_eq_since_1970.csv&quot;</span><span class="p">)</span>
+<span class="n">nz_eqs</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Year</th>
+      <th>Month</th>
+      <th>Day</th>
+      <th>Time</th>
+      <th>Lat</th>
+      <th>Lon</th>
+      <th>Depth</th>
+      <th>Mag</th>
+      <th>Region</th>
+      <th>Timestamp</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>22</td>
+      <td>09:13:13</td>
+      <td>-44.2958</td>
+      <td>168.2416</td>
+      <td>10.0</td>
+      <td>3.9</td>
+      <td>83 km NNW of Arthurs Point, New Zealand</td>
+      <td>1797930793</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>16</td>
+      <td>13:24:26</td>
+      <td>-37.2828</td>
+      <td>176.7545</td>
+      <td>230.9</td>
+      <td>4.4</td>
+      <td>60 km NNE of Maketu, New Zealand</td>
+      <td>1797427466</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>11</td>
+      <td>19:14:57</td>
+      <td>-37.1473</td>
+      <td>176.7889</td>
+      <td>229.0</td>
+      <td>4.4</td>
+      <td>74 km NNE of Maketu, New Zealand</td>
+      <td>1797016497</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>2</td>
+      <td>17:59:40</td>
+      <td>-37.4897</td>
+      <td>177.6151</td>
+      <td>96.9</td>
+      <td>4.5</td>
+      <td>61 km WNW of Hicks Bay, New Zealand</td>
+      <td>1796234380</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nz_eqs2</span> <span class="o">=</span> <span class="n">nz_eqs</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span><span class="mi">4</span><span class="p">:</span><span class="mi">7</span><span class="p">]</span>
+<span class="n">nz_eqs2</span><span class="p">[</span><span class="s2">&quot;depth_sqrt&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">nz_eqs2</span><span class="o">.</span><span class="n">Depth</span><span class="p">)</span>
+<span class="n">nz_eqs2</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Lat</th>
+      <th>Lon</th>
+      <th>Depth</th>
+      <th>depth_sqrt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>-44.2958</td>
+      <td>168.2416</td>
+      <td>10.0</td>
+      <td>3.162278</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>-37.2828</td>
+      <td>176.7545</td>
+      <td>230.9</td>
+      <td>15.195394</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>-37.1473</td>
+      <td>176.7889</td>
+      <td>229.0</td>
+      <td>15.132746</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>-37.4897</td>
+      <td>177.6151</td>
+      <td>96.9</td>
+      <td>9.843780</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>-36.8283</td>
+      <td>177.0635</td>
+      <td>283.3</td>
+      <td>16.831518</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Now, we would like to join the original ‘nz_eqs’ and ‘nz_eqs2’ DataFrames by common columns. We can use merge function that takes two DataFrames as arguments and we can decided which columns to merge with. In our case, nz_eqs and nz_eqs2 share three data columns: lat, lon, depth_km. If we choose to merge with latitude, longitude, the final DataFrame would keep depth_km columns from both DataFrames, named depth_km_x and depth_km_y. If we wanted to merge DataFrames with all three common columns, we can use:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nz_eqs_merged</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">nz_eqs</span><span class="p">,</span> <span class="n">nz_eqs2</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span>
+                         <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Lat&quot;</span><span class="p">,</span> <span class="s2">&quot;Lon&quot;</span><span class="p">,</span> <span class="s2">&quot;Depth&quot;</span><span class="p">])</span>
+
+<span class="n">nz_eqs_merged</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Year</th>
+      <th>Month</th>
+      <th>Day</th>
+      <th>Time</th>
+      <th>Lat</th>
+      <th>Lon</th>
+      <th>Depth</th>
+      <th>Mag</th>
+      <th>Region</th>
+      <th>Timestamp</th>
+      <th>depth_sqrt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>22</td>
+      <td>09:13:13</td>
+      <td>-44.2958</td>
+      <td>168.2416</td>
+      <td>10.0</td>
+      <td>3.9</td>
+      <td>83 km NNW of Arthurs Point, New Zealand</td>
+      <td>1797930793</td>
+      <td>3.162278</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>16</td>
+      <td>13:24:26</td>
+      <td>-37.2828</td>
+      <td>176.7545</td>
+      <td>230.9</td>
+      <td>4.4</td>
+      <td>60 km NNE of Maketu, New Zealand</td>
+      <td>1797427466</td>
+      <td>15.195394</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>11</td>
+      <td>19:14:57</td>
+      <td>-37.1473</td>
+      <td>176.7889</td>
+      <td>229.0</td>
+      <td>4.4</td>
+      <td>74 km NNE of Maketu, New Zealand</td>
+      <td>1797016497</td>
+      <td>15.132746</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>2</td>
+      <td>17:59:40</td>
+      <td>-37.4897</td>
+      <td>177.6151</td>
+      <td>96.9</td>
+      <td>4.5</td>
+      <td>61 km WNW of Hicks Bay, New Zealand</td>
+      <td>1796234380</td>
+      <td>9.843780</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2026</td>
+      <td>12</td>
+      <td>2</td>
+      <td>17:02:23</td>
+      <td>-36.8283</td>
+      <td>177.0635</td>
+      <td>283.3</td>
+      <td>4.1</td>
+      <td>108 km ENE of Pauanui, New Zealand</td>
+      <td>1796230943</td>
+      <td>16.831518</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="combining">
+<span id="id2"></span><h2>Combining<a class="headerlink" href="#combining" title="Link to this heading">#</a></h2>
+<p id="index-1">If we want to join the same data from two tables, we can use the concat() function. Let’s split the original data into two DataFrames and try to combine them back together:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Extract two overlapping DataFrames</span>
+<span class="n">nz_eqs3</span> <span class="o">=</span> <span class="n">nz_eqs</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">15000</span><span class="p">,:]</span>
+<span class="n">nz_eqs4</span> <span class="o">=</span> <span class="n">nz_eqs</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">12000</span><span class="p">:,:]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Shapes of two DataFrames:&quot;</span><span class="p">,</span> <span class="n">nz_eqs3</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">nz_eqs4</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="c1"># Reset the index from original DataFrame</span>
+<span class="n">nz_eqs4</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Concatenate DataFrames</span>
+<span class="c1"># Use ignore_index to create a new index</span>
+<span class="n">nz_eqs_concat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">nz_eqs3</span><span class="p">,</span> <span class="n">nz_eqs4</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Drop duplicates in the new DataFrame</span>
+<span class="n">nz_eqs_concat_unique</span> <span class="o">=</span> <span class="n">nz_eqs_concat</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Original DataFrame shape:&quot;</span><span class="p">,</span> <span class="n">nz_eqs</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Concatenated DataFrame with duplicates shape:&quot;</span><span class="p">,</span>
+      <span class="n">nz_eqs_concat</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Concatenated DataFrame without duplicates shape:&quot;</span><span class="p">,</span>
+      <span class="n">nz_eqs_concat_unique</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Shapes of two DataFrames: (12491, 10) (491, 10)
+Original DataFrame shape: (12491, 10)
+Concatenated DataFrame with duplicates shape: (12982, 10)
+Concatenated DataFrame without duplicates shape: (12491, 10)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="grouping">
+<span id="id3"></span><h2>Grouping<a class="headerlink" href="#grouping" title="Link to this heading">#</a></h2>
+<p id="index-2">If we wanted to count how many times specific regions in New Zealand were hit by an earthquake, we can use groupby() function and count():</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nz_eqs</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;Region&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">Region</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Region
+0 km E of Rolleston, New Zealand                            2
+0 km ENE of Hawera, New Zealand                             1
+0 km ESE of Rolleston, New Zealand                          1
+0 km ESE of Rotorua, New Zealand                            1
+0 km ESE of Tokoroa, New Zealand                            1
+                                                         ... 
+off the west coast of the North Island of New Zealand       2
+off the west coast of the South Island of New Zealand      65
+south of New Zealand                                        2
+south of the Chatham Islands                                1
+south of the Kermadec Islands                            1465
+Name: Region, Length: 6528, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<p>This analysis is also equivalent to pandas built-in value_counts() function:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nz_eqs</span><span class="o">.</span><span class="n">Region</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Region
+south of the Kermadec Islands                            1465
+east of the North Island of New Zealand                   479
+off the east coast of the North Island of New Zealand     324
+Auckland Islands, New Zealand region                      154
+North Island of New Zealand                                67
+                                                         ... 
+146 km WSW of Te Anau, New Zealand                          1
+97 km W of Te Anau, New Zealand                             1
+128 km WSW of Te Anau, New Zealand                          1
+82 km WNW of Riverton, New Zealand                          1
+64 km SE of Westport, New Zealand                           1
+Name: count, Length: 6528, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can also groupby two columns, e.g. region and year based on count, maximum and minimum depth in that year and region:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nz_eqs</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">&#39;Region&#39;</span><span class="p">,</span> <span class="s1">&#39;Year&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">Depth</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="nb">len</span><span class="p">,</span> <span class="nb">min</span><span class="p">,</span> <span class="nb">max</span><span class="p">])</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\simoe\AppData\Local\Temp\ipykernel_20372\774010511.py:1: FutureWarning: The provided callable &lt;built-in function min&gt; is currently using SeriesGroupBy.min. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;min&quot; instead.
+  nz_eqs.groupby([&#39;Region&#39;, &#39;Year&#39;]).Depth.agg([len, min, max]).head()
+C:\Users\simoe\AppData\Local\Temp\ipykernel_20372\774010511.py:1: FutureWarning: The provided callable &lt;built-in function max&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
+  nz_eqs.groupby([&#39;Region&#39;, &#39;Year&#39;]).Depth.agg([len, min, max]).head()
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>len</th>
+      <th>min</th>
+      <th>max</th>
+    </tr>
+    <tr>
+      <th>Region</th>
+      <th>Year</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="2" valign="top">0 km E of Rolleston, New Zealand</th>
+      <th>2010</th>
+      <td>1</td>
+      <td>5.0</td>
+      <td>5.0</td>
+    </tr>
+    <tr>
+      <th>2011</th>
+      <td>1</td>
+      <td>8.1</td>
+      <td>8.1</td>
+    </tr>
+    <tr>
+      <th>0 km ENE of Hawera, New Zealand</th>
+      <th>2007</th>
+      <td>1</td>
+      <td>214.0</td>
+      <td>214.0</td>
+    </tr>
+    <tr>
+      <th>0 km ESE of Rolleston, New Zealand</th>
+      <th>2010</th>
+      <td>1</td>
+      <td>5.0</td>
+      <td>5.0</td>
+    </tr>
+    <tr>
+      <th>0 km ESE of Rotorua, New Zealand</th>
+      <th>2006</th>
+      <td>1</td>
+      <td>186.0</td>
+      <td>186.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="sorting">
+<span id="id4"></span><h2>Sorting<a class="headerlink" href="#sorting" title="Link to this heading">#</a></h2>
+<p id="index-3">Groupby() function returns the values in the index order. Suppose we would like to know count of earthquakes in each year in descending order. We can use function sort_values() for that:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nz_eqs_years</span> <span class="o">=</span> <span class="n">nz_eqs</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">&#39;Year&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">Depth</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="nb">len</span><span class="p">,</span> <span class="nb">min</span><span class="p">,</span> <span class="nb">max</span><span class="p">])</span>
+<span class="n">nz_eqs_years_sorted</span> <span class="o">=</span> <span class="n">nz_eqs_years</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">&quot;len&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">nz_eqs_years_sorted</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\simoe\AppData\Local\Temp\ipykernel_20372\2835586341.py:1: FutureWarning: The provided callable &lt;built-in function min&gt; is currently using SeriesGroupBy.min. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;min&quot; instead.
+  nz_eqs_years = nz_eqs.groupby([&#39;Year&#39;]).Depth.agg([len, min, max])
+C:\Users\simoe\AppData\Local\Temp\ipykernel_20372\2835586341.py:1: FutureWarning: The provided callable &lt;built-in function max&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
+  nz_eqs_years = nz_eqs.groupby([&#39;Year&#39;]).Depth.agg([len, min, max])
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>len</th>
+      <th>min</th>
+      <th>max</th>
+    </tr>
+    <tr>
+      <th>Year</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2001</th>
+      <td>963</td>
+      <td>0.0</td>
+      <td>435.3</td>
+    </tr>
+    <tr>
+      <th>2007</th>
+      <td>751</td>
+      <td>0.0</td>
+      <td>398.0</td>
+    </tr>
+    <tr>
+      <th>2016</th>
+      <td>711</td>
+      <td>1.6</td>
+      <td>483.9</td>
+    </tr>
+    <tr>
+      <th>2011</th>
+      <td>677</td>
+      <td>0.0</td>
+      <td>445.3</td>
+    </tr>
+    <tr>
+      <th>2006</th>
+      <td>677</td>
+      <td>0.0</td>
+      <td>401.7</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="references">
+<h1>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h1>
+<p>The notebook was compiled based on these tutorial:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://primer-computational-mathematics.github.io/book/b_coding/Pandas/1_basics.html">Primer on Programming in Python and Mathematical/Computational Techniques for Scientists and Engineers</a> and references therein.</p></li>
+</ul>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./lecture_06-pandas"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="2_filter_select_assign.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Filtering, selecting and assigning</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="4_summary_statistics.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Summary statistics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Merging, combining, grouping and sorting</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#merging">Merging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#combining">Combining</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping">Grouping</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting">Sorting</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Patric Simões Pereira
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 31, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">
+  <img align="right" class="margin" src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by.svg" width="88px">
+</a>
+These lecture notes and exercises are licensed under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Creative Commons Attribution 4.0 International (CC BY 4.0) license</a>.
+<br>
+&copy; Copyright 2025-2030.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
