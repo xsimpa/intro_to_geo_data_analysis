@@ -32,9 +32,9 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css?v=982b99e0" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -236,6 +236,8 @@
 <li class="toctree-l1"><a class="reference internal" href="4_summary_statistics.html">Summary statistics</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="5_time_stamps.html">Creating date-time stamps</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="6_plotting.html">Plotting</a></li>
 
 </ul>
 
@@ -989,9 +991,9 @@ Name: count, Length: 6528, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\simoe\AppData\Local\Temp\ipykernel_20372\774010511.py:1: FutureWarning: The provided callable &lt;built-in function min&gt; is currently using SeriesGroupBy.min. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;min&quot; instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\simoe\AppData\Local\Temp\ipykernel_6452\774010511.py:1: FutureWarning: The provided callable &lt;built-in function min&gt; is currently using SeriesGroupBy.min. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;min&quot; instead.
   nz_eqs.groupby([&#39;Region&#39;, &#39;Year&#39;]).Depth.agg([len, min, max]).head()
-C:\Users\simoe\AppData\Local\Temp\ipykernel_20372\774010511.py:1: FutureWarning: The provided callable &lt;built-in function max&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
+C:\Users\simoe\AppData\Local\Temp\ipykernel_6452\774010511.py:1: FutureWarning: The provided callable &lt;built-in function max&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
   nz_eqs.groupby([&#39;Region&#39;, &#39;Year&#39;]).Depth.agg([len, min, max]).head()
 </pre></div>
 </div>
@@ -1078,9 +1080,9 @@ C:\Users\simoe\AppData\Local\Temp\ipykernel_20372\774010511.py:1: FutureWarning:
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\simoe\AppData\Local\Temp\ipykernel_20372\2835586341.py:1: FutureWarning: The provided callable &lt;built-in function min&gt; is currently using SeriesGroupBy.min. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;min&quot; instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\simoe\AppData\Local\Temp\ipykernel_6452\2835586341.py:1: FutureWarning: The provided callable &lt;built-in function min&gt; is currently using SeriesGroupBy.min. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;min&quot; instead.
   nz_eqs_years = nz_eqs.groupby([&#39;Year&#39;]).Depth.agg([len, min, max])
-C:\Users\simoe\AppData\Local\Temp\ipykernel_20372\2835586341.py:1: FutureWarning: The provided callable &lt;built-in function max&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
+C:\Users\simoe\AppData\Local\Temp\ipykernel_6452\2835586341.py:1: FutureWarning: The provided callable &lt;built-in function max&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
   nz_eqs_years = nz_eqs.groupby([&#39;Year&#39;]).Depth.agg([len, min, max])
 </pre></div>
 </div>

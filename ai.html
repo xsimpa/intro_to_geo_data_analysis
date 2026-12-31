@@ -32,9 +32,9 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=982b99e0" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -236,6 +236,8 @@
 <li class="toctree-l1"><a class="reference internal" href="lecture_06-pandas/4_summary_statistics.html">Summary statistics</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="lecture_06-pandas/5_time_stamps.html">Creating date-time stamps</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="lecture_06-pandas/6_plotting.html">Plotting</a></li>
 
 </ul>
 
@@ -508,7 +510,7 @@ document.write(`
 <div><p>Generative AI can produce code by using a neural network to learn from a large dataset of source code. The network is trained to understand the syntax, structure, and meaning of the code. Once the model has been trained, it can generate new code by taking a prompt or seed code as input and generating a sequence of tokens to complete the code. However, the generated code may not always be optimal or meet specific requirements, so it’s important to evaluate and modify it before using it in a real-world application.</p>
 </div></blockquote>
 <p>ChatGPT can be used to solve most of your programming assignments of the past weeks. For example, I asked ChatGPT to solve last weeks assignment:</p>
-<p><img alt="" src="img/chat_gpt_1.png" /></p>
+<p><img alt="" src="_images/chat_gpt_1.png" /></p>
 <p>This implementation is correct. Let’s try it:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -587,7 +589,7 @@ document.write(`
 <p>Overall, using generative AI in Python programming education has the potential to accelerate learning, improve problem-solving skills, enhance creativity, and provide students with access to advanced techniques and approaches to programming.</p>
 </div></blockquote>
 <p>OK so there is some truth in there, but also some exaggeration. It is true that ChatGPT offers explanations: together with its <code class="docutils literal notranslate"><span class="pre">filter_list</span></code> implementation, ChatGPT offered examples:</p>
-<p><img alt="" src="img/chat_gpt_2.png" /></p>
+<p><img alt="" src="_images/chat_gpt_2.png" /></p>
 <p>However, when asked a bit more in depth about its capabilities regarding code writing, ChatGPT advises more caution:</p>
 <blockquote>
 <div><p>However, it’s important to note that generative AI models may not always produce high-quality or optimal code. The generated code may require further refinement or modification to meet specific requirements or constraints. Additionally, generated code may not always be optimal for a particular task or context, so it’s important to carefully evaluate and test the generated code before using it in production.</p>
